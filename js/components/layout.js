@@ -22,7 +22,7 @@ function renderLayout() {
     <main>
       <header class="topbar">
         <button class="mobile-menu" aria-label="Otwórz menu">☰</button>
-        <div class="breadcrumb"><span>Spotkania</span><b>/</b><strong>Letni wypad nad wodę</strong></div>
+        <div class="breadcrumb"><span>Spotkania</span><b>/</b><strong id="breadcrumbEventTitle">Letni wypad nad wodę</strong></div>
         <button class="icon-button" id="shareBtn" title="Udostępnij">↗</button>
       </header>
       <div class="content">

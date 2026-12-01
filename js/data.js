@@ -1,4 +1,9 @@
 const defaults = {
+  event: {
+    title: "Letni wypad nad wodę",
+    date: "2026-08-24",
+    time: "10:30",
+  },
   venues: [
     {
       name: "Dom nad jeziorem",

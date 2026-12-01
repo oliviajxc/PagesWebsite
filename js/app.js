@@ -5,6 +5,7 @@ let state =
   JSON.parse(localStorage.getItem("socializerState") || "null") ||
   JSON.parse(localStorage.getItem("rendezvousState") || "null") ||
   defaults;
+state.event = { ...defaults.event, ...state.event };
 let modalAction = null;
 
 function money(amount) {
@@ -20,6 +21,15 @@ function save() {
 }
 
 function render() {
+  $("#eventTitle").textContent = state.event.title;
+  $("#breadcrumbEventTitle").textContent = state.event.title;
+  $("#eventDate").textContent = `▣ ${new Date(`${state.event.date}T00:00:00`).toLocaleDateString("pl-PL", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  })}`;
+  $("#eventTime").textContent = `◷ ${state.event.time}`;
+
   renderVenues(state.venues);
   renderExpenses(state.expenses);
   renderAttendance(state.people);
@@ -115,6 +125,37 @@ function initializeEvents() {
     });
     save();
     toast("Dodano uczestnika");
+  });
+
+  $("#editEventBtn").onclick = () => openModal("Edytuj wydarzenie", [
+    { name: "title", label: "Tytuł wydarzenia", value: state.event.title, required: true },
+    { name: "date", label: "Data wydarzenia", type: "date", value: state.event.date, required: true },
+    { name: "time", label: "Godzina wydarzenia", type: "time", value: state.event.time, required: true },
+  ], (data) => {
+    state.event.title = data.title.trim();
+    state.event.date = data.date;
+    state.event.time = data.time;
+    save();
+    toast("Zaktualizowano wydarzenie");
+  });
+
+  $("#peopleList").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-remove-person]");
+    if (!button) return;
+
+    const index = Number(button.dataset.removePerson);
+    const person = state.people[index];
+    if (!person) return;
+
+    const isPending = person.status === "Oczekuje";
+    const confirmation = isPending
+      ? `Cofnąć zaproszenie dla ${person.name}?`
+      : `Usunąć ${person.name} z wydarzenia?`;
+    if (!window.confirm(confirmation)) return;
+
+    state.people.splice(index, 1);
+    save();
+    toast(isPending ? "Cofnięto zaproszenie" : "Usunięto uczestnika z wydarzenia");
   });
 
   $("#venueList").addEventListener("click", (event) => {

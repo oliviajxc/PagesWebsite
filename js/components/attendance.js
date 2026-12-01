@@ -11,11 +11,14 @@ function renderAttendanceSection() {
 }
 
 function renderAttendance(people) {
-  $("#peopleList").innerHTML = people.map((person) => `
+  $("#peopleList").innerHTML = people.map((person, index) => `
     <div class="person">
       <div class="person-avatar" style="background:${person.color || "#ddd"}">${person.initials}</div>
       <div><strong>${person.name}</strong><small>${person.status}</small></div>
-      <span class="status ${person.status === "Oczekuje" ? "pending" : ""}">${person.status === "Potwierdzono" ? "✓" : "•"}</span>
+      <div class="person-actions">
+        <span class="status ${person.status === "Oczekuje" ? "pending" : ""}">${person.status === "Potwierdzono" ? "✓" : "•"}</span>
+        <button class="person-remove" type="button" data-remove-person="${index}" aria-label="${person.status === "Oczekuje" ? "Cofnij zaproszenie dla" : "Usuń z wydarzenia"} ${person.name}" title="${person.status === "Oczekuje" ? "Cofnij zaproszenie" : "Usuń z wydarzenia"}">×</button>
+      </div>
     </div>
   `).join("");
 }

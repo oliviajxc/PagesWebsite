@@ -3,14 +3,17 @@ function renderDashboard() {
     <section class="hero">
       <div>
         <p class="eyebrow">NAJBLIŻSZE SPOTKANIE</p>
-        <h1>Letni wypad nad wodę</h1>
+        <h1 id="eventTitle">Letni wypad nad wodę</h1>
         <div class="meta-row">
-          <span>▣ 24 sierpnia 2026</span>
-          <span>◷ 10:30</span>
+          <span id="eventDate">▣ 24 sierpnia 2026</span>
+          <span id="eventTime">◷ 10:30</span>
           <span>⌖ Jeziorsko</span>
         </div>
       </div>
-      <button class="primary-btn" id="inviteBtn">+ Zaproś znajomych</button>
+      <div class="hero-actions">
+        <button class="secondary-btn" id="editEventBtn">Edytuj wydarzenie</button>
+        <button class="primary-btn" id="inviteBtn">+ Zaproś znajomych</button>
+      </div>
     </section>
 
     <section class="stats">
