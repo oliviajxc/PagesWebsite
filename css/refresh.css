@@ -133,6 +133,27 @@ main { margin-left: 238px; width: calc(100% - 238px); }
 .expense-total { padding: 20px 0 14px; }
 .expense-item { padding: 11px 0; }
 .expense-item strong { font-size: 14px; }
+.expense-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.expense-delete {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: #9b7569;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.expense-delete:hover {
+  border-color: #f1c4b5;
+  background: var(--accent-soft);
+  color: #c85d43;
+}
 .split-box {
   padding: 14px;
   border: 1px solid #ebe8dc;

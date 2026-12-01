@@ -16,10 +16,13 @@ function renderExpensesSection() {
 }
 
 function renderExpenses(expenses) {
-  $("#expenseList").innerHTML = expenses.map((expense) => `
+  $("#expenseList").innerHTML = expenses.map((expense, index) => `
     <div class="expense-item">
       <div><strong>${expense.name}</strong><br><small>${expense.detail}</small></div>
-      <strong>${money(expense.amount)}</strong>
+      <div class="expense-actions">
+        <strong>${money(expense.amount)}</strong>
+        <button class="expense-delete" type="button" data-delete-expense="${index}" aria-label="Usuń koszt ${expense.name}" title="Usuń koszt">×</button>
+      </div>
     </div>
   `).join("");
 }

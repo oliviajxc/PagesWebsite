@@ -127,6 +127,21 @@ function initializeEvents() {
     save();
   });
 
+  $("#expenseList").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-delete-expense]");
+    if (!button) return;
+
+    const index = Number(button.dataset.deleteExpense);
+    const expense = state.expenses[index];
+    if (!expense) return;
+
+    if (!window.confirm(`Usunąć koszt „${expense.name}”?`)) return;
+
+    state.expenses.splice(index, 1);
+    save();
+    toast("Usunięto koszt");
+  });
+
   $("#inviteBtn").onclick = () => {
     navigator.clipboard?.writeText(location.href);
     toast("Link do spotkania skopiowany");
